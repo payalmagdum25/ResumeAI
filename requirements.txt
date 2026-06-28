@@ -1,0 +1,9 @@
+streamlit
+mysql-connector-python
+plotly
+bcrypt
+python-dotenv
+groq
+PyPDF2
+pandas
+numpy
