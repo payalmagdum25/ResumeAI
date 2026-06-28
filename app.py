@@ -1,7 +1,5 @@
 import streamlit as st
 import mysql.connector
-import pandas as pd
-import plotly.express as px
 import plotly.graph_objects as go
 import os
 import re
@@ -12,6 +10,10 @@ from dotenv import load_dotenv
 from groq import Groq
 from PyPDF2 import PdfReader
 
+load_dotenv()   # <-- ADD THIS LINE HERE
+
+# ==========================================
+# Your code starts here...
 # =====================================================
 # CONFIG
 # =====================================================
@@ -522,12 +524,13 @@ client = Groq(api_key=GROQ_API_KEY)
 
 try:
     conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root",
-        database="resumeai"
-    )
-
+    host=os.getenv("DB_HOST"),
+    port=int(os.getenv("DB_PORT")),
+    user=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
+    database=os.getenv("DB_NAME"),
+    ssl_ca=os.path.join(os.path.dirname(__file__), "isrgrootx1.pem")
+)
     cursor = conn.cursor(dictionary=True)
 
 except Exception as e:
